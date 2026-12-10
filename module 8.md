@@ -1,4 +1,4 @@
-<img width="919" height="270" alt="image" src="https://github.com/user-attachments/assets/6569dd22-529f-4079-8fe8-16f2e51b6891" />EXP NO:6 C PROGRAM PRINT THE LOWERCASE ENGLISH WORD CORRESPONDING TO THE NUMBER
+EXP NO:6 C PROGRAM PRINT THE LOWERCASE ENGLISH WORD CORRESPONDING TO THE NUMBER
 Aim:
 To write a C program print the lowercase English word corresponding to the number
 Algorithm:
