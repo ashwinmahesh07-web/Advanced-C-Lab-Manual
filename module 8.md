@@ -15,18 +15,56 @@ Algorithm:
 4.	Exit the program.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    int n;
 
+    scanf("%d", &n);
 
+    switch (n)
+    {
+        case 71:
+            printf("seventy one");
+            break;
+        case 72:
+            printf("seventy two");
+            break;
+        case 73:
+            printf("seventy three");
+            break;
+        case 74:
+            printf("seventy four");
+            break;
+        case 75:
+            printf("seventy five");
+            break;
+        case 76:
+            printf("seventy six");
+            break;
+        case 77:
+            printf("seventy seven");
+            break;
+        case 78:
+            printf("seventy eight");
+            break;
+        case 79:
+            printf("seventy nine");
+            break;
+        default:
+            printf("Greater than 13");
+    }
+
+    return 0;
+}
+```
 
 
 Output:
 
-
-//paste your output here
-
-
+<img width="458" height="120" alt="image" src="https://github.com/user-attachments/assets/109a05b1-e147-4f97-996d-234703b2b982" />
 
 
 
@@ -47,18 +85,38 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int main()
+{
+    char a[100];
+    int count;
 
+    fgets(a, sizeof(a), stdin);
 
+    for (int i = 0; i <= 3; i++)
+    {
+        count = 0;
+
+        for (int j = 0; a[j] != '\0'; j++)
+        {
+            if (a[j] == '0' + i)
+            {
+                count++;
+            }
+        }
+
+        printf("%d ", count);
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
-
-
+<img width="460" height="135" alt="image" src="https://github.com/user-attachments/assets/2dc77ff9-201e-4070-87fd-9c3372d946ec" />
 
 
 
@@ -84,17 +142,76 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
+```
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+void swap(char **a, char **b)
+{
+    char *temp = *a;
+    *a = *b;
+    *b = temp;
+}
 
+void permute(char **s, int start, int n)
+{
+    if (start == n)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            printf("%s ", s[i]);
+        }
+        printf("\n");
+        return;
+    }
+
+    for (int i = start; i < n; i++)
+    {
+        swap(&s[start], &s[i]);
+        permute(s, start + 1, n);
+        swap(&s[start], &s[i]);
+    }
+}
+
+int compare(const void *a, const void *b)
+{
+    return strcmp(*(char **)a, *(char **)b);
+}
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    char **s = malloc(n * sizeof(char *));
+
+    for (int i = 0; i < n; i++)
+    {
+        s[i] = malloc(100 * sizeof(char));
+        scanf("%99s", s[i]);
+    }
+
+    qsort(s, n, sizeof(char *), compare);
+
+    permute(s, 0, n);
+
+    for (int i = 0; i < n; i++)
+    {
+        free(s[i]);
+    }
+
+    free(s);
+
+    return 0;
+}
+
+```
 
 Output:
 
-
-//paste your output here
-
-
+<img width="458" height="221" alt="image" src="https://github.com/user-attachments/assets/ccf1a7ea-7b42-4803-9c66-80529e8505f9" />
 
 
 
@@ -117,17 +234,49 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int main()
+{
+    int n;
+    scanf("%d", &n);
 
+    int len = 2 * n - 1;
 
+    for (int i = 0; i < len; i++)
+    {
+        for (int j = 0; j < len; j++)
+        {
+            int top = i;
+            int left = j;
+            int bottom = len - 1 - i;
+            int right = len - 1 - j;
+
+            int min = top;
+
+            if (left < min)
+                min = left;
+
+            if (bottom < min)
+                min = bottom;
+
+            if (right < min)
+                min = right;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
-
+<img width="458" height="192" alt="image" src="https://github.com/user-attachments/assets/1db7de7d-3f97-4005-8b15-da75a9e74353" />
 
 
 
@@ -156,41 +305,36 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int square()
+{
+    int n;
+    scanf("%d", &n);
 
+    return n * n;
+}
 
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("%d", result);
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
-
-
-
+<img width="456" height="107" alt="image" src="https://github.com/user-attachments/assets/6c1e349f-5aa0-4a7a-8292-22efad25c20f" />
 
 
 Result:
 Thus, the program is verified successfully
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
