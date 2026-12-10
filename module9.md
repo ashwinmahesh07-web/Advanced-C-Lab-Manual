@@ -13,11 +13,35 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int stack[5] = {10, 20, 30};
+int top = 2;
+
+void display()
+{
+    if (top == -1)
+    {
+        printf("Stack is empty");
+        return;
+    }
+
+    for (int i = top; i >= 0; i--)
+    {
+        printf("%.0d\n", stack[i]);
+    }
+}
+
+int main()
+{
+    display();
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="458" height="112" alt="image" src="https://github.com/user-attachments/assets/70e97dfd-3c33-4357-8a2f-4a1c08fef4ec" />
 
 
 
@@ -35,12 +59,39 @@ Algorithm:
 4.	Call the push function as needed.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+float stack[5];
+int top = -1;
+
+void push(float value)
+{
+    if (top == 4)
+    {
+        printf("Stack Overflow");
+    }
+    else
+    {
+        top++;
+        stack[top] = value;
+        printf("%.2f pushed into stack\n", value);
+    }
+}
+
+int main()
+{
+    push(10.5);
+    push(20.5);
+    push(30.5);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="456" height="131" alt="image" src="https://github.com/user-attachments/assets/6a6a2853-1cd1-40fb-868b-b3046f790f1a" />
 
 
 
@@ -62,11 +113,36 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int queue[5] = {10, 20, 30};
+int front = 0;
+int rear = 2;
+
+void display()
+{
+    if (front == -1)
+    {
+        printf("Queue is empty");
+        return;
+    }
+
+    for (int i = front; i <= rear; i++)
+    {
+        printf("%d ", queue[i]);
+    }
+}
+
+int main()
+{
+    display();
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="458" height="113" alt="image" src="https://github.com/user-attachments/assets/565648dd-c192-4bf8-a8ee-6ba8af3e90a8" />
 
 
 Result:
@@ -86,11 +162,43 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+float queue[5];
+int front = -1;
+int rear = -1;
+
+void enqueue(float value)
+{
+    if (rear == 4)
+    {
+        printf("Queue is full\n");
+    }
+    else
+    {
+        if (front == -1)
+            front = 0;
+
+        rear++;
+        queue[rear] = value;
+
+        printf("%.2f inserted\n", value);
+    }
+}
+
+int main()
+{
+    enqueue(10.5);
+    enqueue(20.5);
+    enqueue(30.5);
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="458" height="143" alt="image" src="https://github.com/user-attachments/assets/0de8c156-0235-4cdc-be17-9277664e710f" />
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -121,11 +229,43 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int queue[5] = {10, 20, 30};
+int front = 0;
+int rear = 2;
+
+void dequeue()
+{
+    if (front == -1)
+    {
+        printf("Queue is empty");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+        front++;
+
+        if (front > rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+    }
+}
+
+int main()
+{
+    dequeue();
+    dequeue();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="459" height="120" alt="image" src="https://github.com/user-attachments/assets/386d9674-e3ec-43fe-a116-84ddf05b0cfa" />
 
 
 Result:
