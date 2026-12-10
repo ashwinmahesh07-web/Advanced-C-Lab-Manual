@@ -1,4 +1,4 @@
-EXP NO:6 C PROGRAM PRINT THE LOWERCASE ENGLISH WORD CORRESPONDING TO THE NUMBER
+<img width="919" height="270" alt="image" src="https://github.com/user-attachments/assets/6569dd22-529f-4079-8fe8-16f2e51b6891" />EXP NO:6 C PROGRAM PRINT THE LOWERCASE ENGLISH WORD CORRESPONDING TO THE NUMBER
 Aim:
 To write a C program print the lowercase English word corresponding to the number
 Algorithm:
@@ -16,17 +16,56 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int main()
+{
+    int n;
 
+    scanf("%d", &n);
 
+    switch (n)
+    {
+        case 71:
+            printf("seventy one");
+            break;
+        case 72:
+            printf("seventy two");
+            break;
+        case 73:
+            printf("seventy three");
+            break;
+        case 74:
+            printf("seventy four");
+            break;
+        case 75:
+            printf("seventy five");
+            break;
+        case 76:
+            printf("seventy six");
+            break;
+        case 77:
+            printf("seventy seven");
+            break;
+        case 78:
+            printf("seventy eight");
+            break;
+        case 79:
+            printf("seventy nine");
+            break;
+        default:
+            printf("Greater than 13");
+    }
+
+    return 0;
+}
+```
 
 Output:
 
 
-//paste your output here
-
-
+<img width="916" height="240" alt="image" src="https://github.com/user-attachments/assets/21feaf1e-6306-42da-8e94-31bb10b5ba0c" />
 
 
 
@@ -47,19 +86,38 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int main()
+{
+    char a[100];
+    int count;
 
+    fgets(a, sizeof(a), stdin);
 
+    for (int i = 0; i <= 3; i++)
+    {
+        count = 0;
+
+        for (int j = 0; a[j] != '\0'; j++)
+        {
+            if (a[j] == '0' + i)
+            {
+                count++;
+            }
+        }
+
+        printf("%d ", count);
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
-
-
-
+<img width="919" height="270" alt="image" src="https://github.com/user-attachments/assets/49a3cddb-37d3-4073-94ab-b9b4ea02799e" />
 
 
 Result:
@@ -84,17 +142,75 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+void swap(char *a, char *b)
+{
+    char *temp = a;
+    a = b;
+    b = temp;
+}
 
+void permute(char **s, int start, int n)
+{
+    if (start == n)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            printf("%s ", s[i]);
+        }
 
+        printf("\n");
+        return;
+    }
+
+    for (int i = start; i < n; i++)
+    {
+        swap(&s[start], &s[i]);
+        permute(s, start + 1, n);
+        swap(&s[start], &s[i]);
+    }
+}
+
+int compare(const void *a, const void *b)
+{
+    return strcmp(*(char **)a, *(char **)b);
+}
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    char **s = malloc(n * sizeof(char *));
+
+    for (int i = 0; i < n; i++)
+    {
+        s[i] = malloc(100 * sizeof(char));
+        scanf("%99s", s[i]);
+    }
+
+    qsort(s, n, sizeof(char *), compare);
+
+    permute(s, 0, n);
+
+    for (int i = 0; i < n; i++)
+    {
+        free(s[i]);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
-
+<img width="916" height="441" alt="image" src="https://github.com/user-attachments/assets/c7424535-5f27-4bea-ba43-71966fa9ce3e" />
 
 
 
@@ -117,17 +233,50 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int main()
+{
+    int n;
+    scanf("%d", &n);
 
+    int len = 2 * n - 1;
+
+    for (int i = 0; i < len; i++)
+    {
+        for (int j = 0; j < len; j++)
+        {
+            int top = i;
+            int left = j;
+            int bottom = len - 1 - i;
+            int right = len - 1 - j;
+
+            int min = top;
+
+            if (left < min)
+                min = left;
+
+            if (bottom < min)
+                min = bottom;
+
+            if (right < min)
+                min = right;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 
 Output:
 
-
-//paste your output here
-
-
+<img width="916" height="384" alt="image" src="https://github.com/user-attachments/assets/4190c20e-8f63-4fbb-be7b-91b6fa51bf76" />
 
 
 
@@ -156,16 +305,32 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
 
+int square()
+{
+    int n;
+    scanf("%d", &n);
 
+    return n * n;
+}
 
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("%d", result);
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
+<img width="912" height="213" alt="image" src="https://github.com/user-attachments/assets/c42a31f1-5642-4dac-aa6e-94172aa1c7ef" />
 
 
 
