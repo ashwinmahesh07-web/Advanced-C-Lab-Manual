@@ -10,11 +10,60 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+struct node
+{
+    char data;
+    struct node *next;
+};
+
+int main()
+{
+    struct node *head, *second, *third, *temp;
+    char key;
+    int found = 0;
+
+    head = malloc(sizeof(struct node));
+    second = malloc(sizeof(struct node));
+    third = malloc(sizeof(struct node));
+
+    head->data = 'A';
+    head->next = second;
+
+    second->data = 'B';
+    second->next = third;
+
+    third->data = 'C';
+    third->next = NULL;
+
+    scanf(" %c", &key);
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        if (temp->data == key)
+        {
+            found = 1;
+            break;
+        }
+        temp = temp->next;
+    }
+
+    if (found)
+        printf("Element found");
+    else
+        printf("Element not found");
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="454" height="105" alt="image" src="https://github.com/user-attachments/assets/853597bb-054e-4870-a9e6-c6e1fa00199b" />
 
 
 
@@ -34,11 +83,66 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+struct node
+{
+    char data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(char value)
+{
+    struct node *newNode, *temp;
+
+    newNode = malloc(sizeof(struct node));
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+    {
+        head = newNode;
+    }
+    else
+    {
+        temp = head;
+
+        while (temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+    }
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%c ", temp->data);
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert('A');
+    insert('B');
+    insert('C');
+
+    display();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="458" height="100" alt="image" src="https://github.com/user-attachments/assets/20452d7f-4d3a-4a9f-a712-93d560755107" />
 
  
 Result:
@@ -58,11 +162,51 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+int main()
+{
+    struct node *head, *second, *third, *temp;
+
+    head = malloc(sizeof(struct node));
+    second = malloc(sizeof(struct node));
+    third = malloc(sizeof(struct node));
+
+    head->data = 10;
+    head->prev = NULL;
+    head->next = second;
+
+    second->data = 20;
+    second->prev = head;
+    second->next = third;
+
+    third->data = 30;
+    third->prev = second;
+    third->next = NULL;
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="453" height="79" alt="image" src="https://github.com/user-attachments/assets/a7bac085-3c6a-4f52-a92d-2170c9bdcabe" />
 
 
 Result:
@@ -83,11 +227,69 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+struct node
+{
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value)
+{
+    struct node *newNode, *temp;
+
+    newNode = malloc(sizeof(struct node));
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+    {
+        newNode->prev = NULL;
+        head = newNode;
+    }
+    else
+    {
+        temp = head;
+
+        while (temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+        newNode->prev = temp;
+    }
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(30);
+
+    display();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="456" height="92" alt="image" src="https://github.com/user-attachments/assets/58ae3f3f-7d14-45c8-9bc4-ac11a7680c12" />
 
 
 Result:
@@ -125,11 +327,99 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value)
+{
+    struct node *newNode, *temp;
+
+    newNode = malloc(sizeof(struct node));
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+    {
+        head = newNode;
+    }
+    else
+    {
+        temp = head;
+
+        while (temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+    }
+}
+
+void delete(int value)
+{
+    struct node *temp = head;
+    struct node *prev = NULL;
+
+    if (head == NULL)
+    {
+        printf("List is empty");
+        return;
+    }
+
+    while (temp != NULL && temp->data != value)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if (temp == NULL)
+    {
+        printf("Element not found");
+        return;
+    }
+
+    if (prev == NULL)
+        head = temp->next;
+    else
+        prev->next = temp->next;
+
+    free(temp);
+}
+
+void display()
+{
+    struct node *temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(30);
+
+    delete(20);
+
+    display();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="458" height="99" alt="image" src="https://github.com/user-attachments/assets/1c7d47d1-652e-4099-9b31-826e70edc681" />
 
 
 
